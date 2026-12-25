@@ -7,7 +7,8 @@ A plain-language, tamper-evident receipt for every high-impact AI decision.
 - **Live demo (no install):** https://is.gd/decisionreceipt2026 → renders `single.html` from this repo via htmlpreview.github.io
   - full URL: `https://htmlpreview.github.io/?https://raw.githubusercontent.com/wlsdnn1212-eng/decision-receipt-demo/main/single.html`
   - or clone the repo and open `single.html` directly in any browser (fully self-contained, no server)
-- **Report / deck / verification spec:** `docs/`
+- **Demo video (64 s):** https://drive.google.com/file/d/1lWB1WlDl4ArcW5CEluS0MMqz5M-3JQn8/view?usp=sharing
+- **Report / deck / verification spec:** `docs/` — `Decision_Receipt_Stage4_Final_Report.pdf` (14 pp) · `Decision_Receipt_Stage4_Pitch_Deck.pdf` (12 slides) · `Decision_Receipt_Verification_Spec.pdf` (6 pp) · `Decision_Receipt_Demo_64s.mp4`
 - **Reference implementation (MIT):** `reference/` — the same canonical-JSON + SHA-256 rule as the browser demo, in ~550 lines of dependency-free Python.
 
 Everything on the demo page runs in the browser (Web Crypto API). No backend, no sign-up, no tracking.
