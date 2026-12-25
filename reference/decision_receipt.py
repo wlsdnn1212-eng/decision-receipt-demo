@@ -150,7 +150,7 @@ SCENARIO_META: Dict[str, Dict[str, Any]] = {
         "model_id": "dr-scorecard-v1.0/bank_credit",
         "model_type": "transparent additive scorecard (synthetic demo)",
         "limits": "Synthetic demo. Uses only the five inputs shown; does not use name, gender, caste, religion, address or PIN code.",
-        "defaults": {"monthly_income": 28000, "repayment_months": 14, "credit_utilisation_pct": 72,
+        "defaults": {"monthly_income": 28000, "repayment_months": 14, "credit_utilisation_pct": 42,
                       "employment_type": "gig", "loan_amount": 150000},
     },
     "triage": {

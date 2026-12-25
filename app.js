@@ -145,7 +145,7 @@
       fields: [
         { key: 'monthly_income', label: 'Monthly income', type: 'range', min: 5000, max: 100000, step: 1000, value: 28000, fmt: 'inr', hint: 'Take-home income of the applicant.' },
         { key: 'repayment_months', label: 'On-time repayment history', type: 'range', min: 0, max: 36, step: 1, value: 14, fmt: 'months', hint: 'Policy floor: at least 12 months.' },
-        { key: 'credit_utilisation_pct', label: 'Credit utilisation', type: 'range', min: 0, max: 100, step: 1, value: 72, fmt: 'pct', hint: 'Share of existing credit limits in use. Guideline: 50% or less.' },
+        { key: 'credit_utilisation_pct', label: 'Credit utilisation', type: 'range', min: 0, max: 100, step: 1, value: 42, fmt: 'pct', hint: 'Share of existing credit limits in use. Guideline: 50% or less.' },
         { key: 'employment_type', label: 'Employment type', type: 'select', value: 'gig', options: [['salaried', 'Salaried'], ['self_employed', 'Self-employed'], ['gig', 'Gig / informal']], hint: 'Stability points: 10 / 7 / 4.' },
         { key: 'loan_amount', label: 'Loan amount requested', type: 'range', min: 10000, max: 500000, step: 5000, value: 150000, fmt: 'inr', hint: 'Policy limit: 60% of annual income.' }
       ],
