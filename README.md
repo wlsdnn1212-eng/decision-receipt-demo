@@ -4,7 +4,9 @@
 
 A plain-language, tamper-evident receipt for every high-impact AI decision.
 
-- **Live demo:** https://wlsdnn1212-eng.github.io/decision-receipt-demo/
+- **Live demo (no install):** https://is.gd/decisionreceipt2026 → renders `single.html` from this repo via htmlpreview.github.io
+  - full URL: `https://htmlpreview.github.io/?https://raw.githubusercontent.com/wlsdnn1212-eng/decision-receipt-demo/main/single.html`
+  - or clone the repo and open `single.html` directly in any browser (fully self-contained, no server)
 - **Report / deck / verification spec:** `docs/`
 - **Reference implementation (MIT):** `reference/` — the same canonical-JSON + SHA-256 rule as the browser demo, in ~550 lines of dependency-free Python.
 
@@ -32,7 +34,8 @@ government body, employer or person is involved.
 ## Repository layout
 
 ```
-index.html, styles.css, app.js      the static demo (GitHub Pages)
+index.html, styles.css, app.js      the static demo (any static host)
+single.html                         self-contained single-file build (inline CSS + JS) for preview / offline use
 reference/decision_receipt.py       scenario scorer + receipt builder + canonical JSON + SHA-256
 reference/verify_receipt.py         offline verifier (single file, chain, ledger)
 bench/benchmark.py                  measured benchmark (latency, size, tamper, chain)
