@@ -1,0 +1,84 @@
+{
+  "schema": "decision-receipt/1.0",
+  "receipt_id": "DR-2026-12-25-S0040000",
+  "issued_at": "2026-12-25T07:20:00Z",
+  "scenario": {
+    "id": "hr",
+    "name": "Small-business HR - candidate shortlist",
+    "notice": "Synthetic Demo Scenario"
+  },
+  "decision": {
+    "outcome": "NOT_SHORTLISTED",
+    "label": "Not shortlisted",
+    "plain": "Not shortlisted under hiring policy HR-SHORTLIST v1.1 - score 50/100 is below the 55-point minimum.",
+    "policy_id": "HR-SHORTLIST",
+    "policy_version": "1.1",
+    "policy_hash": "0b141050ccc0e022b07884d2640e7428b8d6ec38b0dd4d08ad4a1ef234b90872",
+    "score_bp": 5000,
+    "thresholds_bp": {
+      "minimum": 5500,
+      "shortlist": 6800
+    }
+  },
+  "model": {
+    "id": "dr-scorecard-v1.0/hr",
+    "type": "transparent rubric scorecard (synthetic demo)"
+  },
+  "factors": [
+    {
+      "rank": 1,
+      "id": "interview_score",
+      "label": "Structured interview",
+      "value": "11/100",
+      "threshold": "role rubric",
+      "direction": "opposes",
+      "weight_bp": 5000,
+      "sentence": "Structured interview score is 11/100 (3 of 31 points)."
+    },
+    {
+      "rank": 2,
+      "id": "experience",
+      "label": "Relevant experience",
+      "value": "14 years",
+      "threshold": "8+ years for full credit",
+      "direction": "supports",
+      "weight_bp": 4800,
+      "sentence": "14 years of relevant experience (24 of 24 points; full credit at 8 years)."
+    },
+    {
+      "rank": 3,
+      "id": "skills_match",
+      "label": "Skills match",
+      "value": "52% of must-have skills",
+      "threshold": "role rubric",
+      "direction": "supports",
+      "weight_bp": 200,
+      "sentence": "Skills assessment matches 52% of the role's must-have skills (23 of 45 points)."
+    }
+  ],
+  "counterfactual": {
+    "kind": "reach_threshold",
+    "sentence": "If the skills match were 63% (instead of 52%), the score reaches 55 and the outcome becomes On hold - recruiter review."
+  },
+  "human_review": {
+    "required": true,
+    "status": "PENDING_RECRUITER_REVIEW",
+    "role": "Recruiter",
+    "note": "Final hiring decisions are made by people; the model only ranks applications against the same rubric."
+  },
+  "confidence": {
+    "band": "medium",
+    "index_bp": 6500,
+    "note": "Decision-margin index from the nearest policy threshold (5 points)."
+  },
+  "appeal": {
+    "reference": "OBJ-0000",
+    "route": "Ask why or object at the institution grievance desk; acknowledgement immediately, first response within 2 business days."
+  },
+  "limits": "Synthetic demo. Protected and proxy attributes (name, gender, age, caste, religion, marital status, PIN code) are never inputs.",
+  "chain": {
+    "seq": 1,
+    "prev_hash": "GENESIS"
+  },
+  "hash": "78a8f2ce66aa139d0196331cc2ef8cb215960caae6cebd473ba3b90f3137706a"
+}

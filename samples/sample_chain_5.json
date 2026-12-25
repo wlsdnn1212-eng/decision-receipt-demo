@@ -1,0 +1,473 @@
+[
+  {
+    "schema": "decision-receipt/1.0",
+    "receipt_id": "DR-2026-12-25-C0000001",
+    "issued_at": "2026-12-25T07:30:00Z",
+    "scenario": {
+      "id": "bank_credit",
+      "name": "Bank credit - microloan eligibility",
+      "notice": "Synthetic Demo Scenario"
+    },
+    "decision": {
+      "outcome": "REFERRED",
+      "label": "Referred to a loan officer",
+      "plain": "Referred to a loan officer under policy NBFC-LEND-ELIG v3.2 - score 51/100 sits between the 48-point decline line and the 62-point approval line. No final decision is issued until an officer reviews it.",
+      "policy_id": "NBFC-LEND-ELIG",
+      "policy_version": "3.2",
+      "policy_hash": "af6d272870b5d033e7661f770e7cf454c161a4ec4a8ccf6dcad705648fd6cb08",
+      "score_bp": 5100,
+      "thresholds_bp": {
+        "approve": 6200,
+        "decline_below": 4800
+      }
+    },
+    "model": {
+      "id": "dr-scorecard-v1.0/bank_credit",
+      "type": "transparent additive scorecard (synthetic demo)"
+    },
+    "factors": [
+      {
+        "rank": 1,
+        "id": "repayment_history",
+        "label": "Repayment history",
+        "value": "5 on-time months",
+        "threshold": "at least 12 on-time months",
+        "direction": "opposes",
+        "weight_bp": 4754,
+        "sentence": "Repayment history of 5 on-time months earns 5 of 39 points - below the 12-month policy floor."
+      },
+      {
+        "rank": 2,
+        "id": "affordability",
+        "label": "Income vs loan amount",
+        "value": "INR 2,05,000 loan at 31% of INR 6,60,000 annual income",
+        "threshold": "60% of annual income or less",
+        "direction": "supports",
+        "weight_bp": 2459,
+        "sentence": "A loan of INR 2,05,000 is 31% of your INR 6,60,000 annual income (20 of 25 points; the policy limit is 60%)."
+      },
+      {
+        "rank": 3,
+        "id": "employment_stability",
+        "label": "Employment stability",
+        "value": "Salaried",
+        "threshold": "Salaried or established self-employment",
+        "direction": "supports",
+        "weight_bp": 1639,
+        "sentence": "Employment type adds 10 of 10 stability points (salaried 10, self-employed 7, gig 4)."
+      },
+      {
+        "rank": 4,
+        "id": "credit_utilisation",
+        "label": "Credit utilisation",
+        "value": "33% of limit used",
+        "threshold": "50% or less",
+        "direction": "supports",
+        "weight_bp": 1148,
+        "sentence": "Credit utilisation of 33% earns 16 of 25 points (within the 50% guideline)."
+      }
+    ],
+    "counterfactual": {
+      "kind": "reach_threshold",
+      "sentence": "If repayment history were 15 on-time months (instead of 5), the score reaches 62 and the outcome becomes Approved, pending officer sign-off."
+    },
+    "human_review": {
+      "required": true,
+      "status": "PENDING_OFFICER_SIGNOFF",
+      "role": "Loan officer",
+      "note": "No adverse or referred outcome becomes final without an officer sign-off; a 10% sample of approvals is also audited."
+    },
+    "confidence": {
+      "band": "medium",
+      "index_bp": 5900,
+      "note": "Decision-margin index from the nearest policy threshold (3 points)."
+    },
+    "appeal": {
+      "reference": "OBJ-0001",
+      "route": "Ask why or object at the institution grievance desk; acknowledgement immediately, first response within 2 business days."
+    },
+    "limits": "Synthetic demo. Uses only the five inputs shown; does not use name, gender, caste, religion, address or PIN code.",
+    "chain": {
+      "seq": 1,
+      "prev_hash": "GENESIS"
+    },
+    "hash": "1acbe1bf965047274b51c7b0e3349118172059caac53f5ed48e43d79a5575a74"
+  },
+  {
+    "schema": "decision-receipt/1.0",
+    "receipt_id": "DR-2026-12-25-C0000002",
+    "issued_at": "2026-12-25T07:30:01Z",
+    "scenario": {
+      "id": "triage",
+      "name": "Healthcare triage - OPD / emergency priority",
+      "notice": "Synthetic Demo Scenario"
+    },
+    "decision": {
+      "outcome": "PRIORITY_1",
+      "label": "Priority 1 - see a clinician now",
+      "plain": "Priority 1 (urgent) under triage policy TRIAGE-OPD v2.1 - acuity 100/100 is at or above the 55-point urgent line. A clinician confirms this priority now.",
+      "policy_id": "TRIAGE-OPD",
+      "policy_version": "2.1",
+      "policy_hash": "658b2d74a1de082da35a878f35cbdd0f66af4b399caf69576103321dff8803f2",
+      "score_bp": 10000,
+      "thresholds_bp": {
+        "priority_1": 5500,
+        "priority_2": 3000
+      }
+    },
+    "model": {
+      "id": "dr-scorecard-v1.0/triage",
+      "type": "transparent acuity scorecard (synthetic demo)"
+    },
+    "factors": [
+      {
+        "rank": 1,
+        "id": "oxygen_saturation",
+        "label": "Oxygen saturation",
+        "value": "90% SpO2",
+        "threshold": "95% or above",
+        "direction": "supports",
+        "weight_bp": 3951,
+        "sentence": "Oxygen saturation is 90% (10 points below 100%), adding 40 acuity points."
+      },
+      {
+        "rank": 2,
+        "id": "respiratory_rate",
+        "label": "Breathing rate",
+        "value": "30 breaths/min",
+        "threshold": "12-20 per minute",
+        "direction": "supports",
+        "weight_bp": 3457,
+        "sentence": "Breathing rate is 30 per minute, adding 36 acuity points above the 12/min baseline."
+      },
+      {
+        "rank": 3,
+        "id": "symptom_severity",
+        "label": "Symptom severity",
+        "value": "10/10",
+        "threshold": "1 = mild, 10 = severe",
+        "direction": "supports",
+        "weight_bp": 2222,
+        "sentence": "Reported symptom severity is 10/10, adding 27 acuity points."
+      },
+      {
+        "rank": 4,
+        "id": "age_risk",
+        "label": "Age risk",
+        "value": "62 years",
+        "threshold": "weighting starts at 60",
+        "direction": "supports",
+        "weight_bp": 370,
+        "sentence": "Age 62 adds 3 age-risk points."
+      },
+      {
+        "rank": 5,
+        "id": "blood_pressure",
+        "label": "Blood pressure",
+        "value": "90 mmHg systolic",
+        "threshold": "90-160 mmHg",
+        "direction": "neutral",
+        "weight_bp": 0,
+        "sentence": "Systolic blood pressure is 90 mmHg - within the 90-160 normal range (0 points)."
+      }
+    ],
+    "counterfactual": {
+      "kind": "stable",
+      "sentence": "Acuity is 45 points above the 55-point urgent line. No single-input change in the tested range would lower the priority band."
+    },
+    "human_review": {
+      "required": true,
+      "status": "PENDING_CLINICIAN_CONFIRMATION",
+      "role": "Triage nurse or doctor",
+      "note": "The model only orders the queue. A clinician confirms every priority before a patient is routed."
+    },
+    "confidence": {
+      "band": "high",
+      "index_bp": 9800,
+      "note": "Decision-margin index from the nearest policy threshold (45 points)."
+    },
+    "appeal": {
+      "reference": "OBJ-0002",
+      "route": "Ask why or object at the institution grievance desk; acknowledgement immediately, first response within 2 business days."
+    },
+    "limits": "Synthetic demo, not medical advice. A clinician confirms every priority before a patient is routed.",
+    "chain": {
+      "seq": 2,
+      "prev_hash": "1acbe1bf965047274b51c7b0e3349118172059caac53f5ed48e43d79a5575a74"
+    },
+    "hash": "a41218fc65421bedf73bf920bb199a8b9f404b973125c69f34708e033e7066e3"
+  },
+  {
+    "schema": "decision-receipt/1.0",
+    "receipt_id": "DR-2026-12-25-C0000003",
+    "issued_at": "2026-12-25T07:30:02Z",
+    "scenario": {
+      "id": "welfare",
+      "name": "Municipal benefit - state old-age pension screening",
+      "notice": "Synthetic Demo Scenario"
+    },
+    "decision": {
+      "outcome": "NOT_ELIGIBLE",
+      "label": "Not eligible",
+      "plain": "Does not meet the published rules of WELFARE-PENSION v1.4 on: income, bank account. The exact rule and threshold are shown below with a route to object.",
+      "policy_id": "WELFARE-PENSION",
+      "policy_version": "1.4",
+      "policy_hash": "2fe797deb2523312c9e950815258258354f631585ffde46f2b6b3952ad32fbaa",
+      "rules_met": 2,
+      "rules_total": 4
+    },
+    "model": {
+      "id": "dr-rules-v1.0/welfare",
+      "type": "deterministic rule check (synthetic demo)"
+    },
+    "factors": [
+      {
+        "rank": 1,
+        "id": "income_rule",
+        "label": "Income rule",
+        "value": "INR 2,00,000 per year",
+        "threshold": "INR 60,000 or less",
+        "direction": "opposes",
+        "weight_bp": 2500,
+        "sentence": "Annual household income of INR 2,00,000 exceeds the INR 60,000 limit.",
+        "status": "not_met"
+      },
+      {
+        "rank": 2,
+        "id": "bank_rule",
+        "label": "Bank account rule",
+        "value": "Aadhaar-linked account not active",
+        "threshold": "active Aadhaar-linked bank account",
+        "direction": "opposes",
+        "weight_bp": 2500,
+        "sentence": "No active Aadhaar-linked bank account yet - the verification desk can help link it.",
+        "status": "not_met"
+      },
+      {
+        "rank": 3,
+        "id": "age_rule",
+        "label": "Age rule",
+        "value": "61 years old",
+        "threshold": "60 years or older",
+        "direction": "supports",
+        "weight_bp": 2500,
+        "sentence": "Age 61 meets the 60-or-older rule.",
+        "status": "met"
+      },
+      {
+        "rank": 4,
+        "id": "land_rule",
+        "label": "Land rule",
+        "value": "0.0 acres",
+        "threshold": "2.0 acres or less",
+        "direction": "supports",
+        "weight_bp": 2500,
+        "sentence": "Land holding of 0.0 acres is within the 2.0-acre limit.",
+        "status": "met"
+      }
+    ],
+    "counterfactual": {
+      "kind": "rule_fix",
+      "sentence": "If annual household income were INR 60,000 or less (currently INR 2,00,000), the income rule would be met."
+    },
+    "human_review": {
+      "required": true,
+      "status": "PENDING_VERIFICATION_OFFICER",
+      "role": "Block verification officer",
+      "note": "A verification officer confirms documents and the bank link before the first payment."
+    },
+    "confidence": {
+      "band": "high",
+      "index_bp": 9500,
+      "note": "Deterministic rule check - every input is a published rule and no statistical model is involved."
+    },
+    "appeal": {
+      "reference": "OBJ-0003",
+      "route": "Ask why or object at the institution grievance desk; acknowledgement immediately, first response within 2 business days."
+    },
+    "limits": "Synthetic demo of a published rule-based scheme. No real beneficiary data is processed.",
+    "chain": {
+      "seq": 3,
+      "prev_hash": "a41218fc65421bedf73bf920bb199a8b9f404b973125c69f34708e033e7066e3"
+    },
+    "hash": "955a7796ea5b36823516ac801419f7cce2b48c20bd95bd577fe2c826248d88d9"
+  },
+  {
+    "schema": "decision-receipt/1.0",
+    "receipt_id": "DR-2026-12-25-C0000004",
+    "issued_at": "2026-12-25T07:30:03Z",
+    "scenario": {
+      "id": "hr",
+      "name": "Small-business HR - candidate shortlist",
+      "notice": "Synthetic Demo Scenario"
+    },
+    "decision": {
+      "outcome": "NOT_SHORTLISTED",
+      "label": "Not shortlisted",
+      "plain": "Not shortlisted under hiring policy HR-SHORTLIST v1.1 - score 50/100 is below the 55-point minimum.",
+      "policy_id": "HR-SHORTLIST",
+      "policy_version": "1.1",
+      "policy_hash": "0b141050ccc0e022b07884d2640e7428b8d6ec38b0dd4d08ad4a1ef234b90872",
+      "score_bp": 5000,
+      "thresholds_bp": {
+        "minimum": 5500,
+        "shortlist": 6800
+      }
+    },
+    "model": {
+      "id": "dr-scorecard-v1.0/hr",
+      "type": "transparent rubric scorecard (synthetic demo)"
+    },
+    "factors": [
+      {
+        "rank": 1,
+        "id": "interview_score",
+        "label": "Structured interview",
+        "value": "11/100",
+        "threshold": "role rubric",
+        "direction": "opposes",
+        "weight_bp": 5000,
+        "sentence": "Structured interview score is 11/100 (3 of 31 points)."
+      },
+      {
+        "rank": 2,
+        "id": "experience",
+        "label": "Relevant experience",
+        "value": "14 years",
+        "threshold": "8+ years for full credit",
+        "direction": "supports",
+        "weight_bp": 4800,
+        "sentence": "14 years of relevant experience (24 of 24 points; full credit at 8 years)."
+      },
+      {
+        "rank": 3,
+        "id": "skills_match",
+        "label": "Skills match",
+        "value": "52% of must-have skills",
+        "threshold": "role rubric",
+        "direction": "supports",
+        "weight_bp": 200,
+        "sentence": "Skills assessment matches 52% of the role's must-have skills (23 of 45 points)."
+      }
+    ],
+    "counterfactual": {
+      "kind": "reach_threshold",
+      "sentence": "If the skills match were 63% (instead of 52%), the score reaches 55 and the outcome becomes On hold - recruiter review."
+    },
+    "human_review": {
+      "required": true,
+      "status": "PENDING_RECRUITER_REVIEW",
+      "role": "Recruiter",
+      "note": "Final hiring decisions are made by people; the model only ranks applications against the same rubric."
+    },
+    "confidence": {
+      "band": "medium",
+      "index_bp": 6500,
+      "note": "Decision-margin index from the nearest policy threshold (5 points)."
+    },
+    "appeal": {
+      "reference": "OBJ-0004",
+      "route": "Ask why or object at the institution grievance desk; acknowledgement immediately, first response within 2 business days."
+    },
+    "limits": "Synthetic demo. Protected and proxy attributes (name, gender, age, caste, religion, marital status, PIN code) are never inputs.",
+    "chain": {
+      "seq": 4,
+      "prev_hash": "955a7796ea5b36823516ac801419f7cce2b48c20bd95bd577fe2c826248d88d9"
+    },
+    "hash": "13f5dad1dc9a050bcde8bbabf97931a2ad81506b0612165ac3c7aec3ec46e003"
+  },
+  {
+    "schema": "decision-receipt/1.0",
+    "receipt_id": "DR-2026-12-25-C0000005",
+    "issued_at": "2026-12-25T07:30:04Z",
+    "scenario": {
+      "id": "bank_credit",
+      "name": "Bank credit - microloan eligibility",
+      "notice": "Synthetic Demo Scenario"
+    },
+    "decision": {
+      "outcome": "DECLINED",
+      "label": "Not approved",
+      "plain": "Not approved under policy NBFC-LEND-ELIG v3.2 - score 40/100 is below the 48-point threshold. You can ask why or object with the reference below.",
+      "policy_id": "NBFC-LEND-ELIG",
+      "policy_version": "3.2",
+      "policy_hash": "af6d272870b5d033e7661f770e7cf454c161a4ec4a8ccf6dcad705648fd6cb08",
+      "score_bp": 4000,
+      "thresholds_bp": {
+        "approve": 6200,
+        "decline_below": 4800
+      }
+    },
+    "model": {
+      "id": "dr-scorecard-v1.0/bank_credit",
+      "type": "transparent additive scorecard (synthetic demo)"
+    },
+    "factors": [
+      {
+        "rank": 1,
+        "id": "credit_utilisation",
+        "label": "Credit utilisation",
+        "value": "77% of limit used",
+        "threshold": "50% or less",
+        "direction": "opposes",
+        "weight_bp": 3846,
+        "sentence": "Credit utilisation of 77% earns 5 of 25 points - above the 50% guideline."
+      },
+      {
+        "rank": 2,
+        "id": "repayment_history",
+        "label": "Repayment history",
+        "value": "12 on-time months",
+        "threshold": "at least 12 on-time months",
+        "direction": "opposes",
+        "weight_bp": 3333,
+        "sentence": "Repayment history of 12 on-time months earns 13 of 39 points (the policy floor is 12 months)."
+      },
+      {
+        "rank": 3,
+        "id": "employment_stability",
+        "label": "Employment stability",
+        "value": "Salaried",
+        "threshold": "Salaried or established self-employment",
+        "direction": "supports",
+        "weight_bp": 2564,
+        "sentence": "Employment type adds 10 of 10 stability points (salaried 10, self-employed 7, gig 4)."
+      },
+      {
+        "rank": 4,
+        "id": "affordability",
+        "label": "Income vs loan amount",
+        "value": "INR 1,85,000 loan at 42% of INR 4,32,000 annual income",
+        "threshold": "60% of annual income or less",
+        "direction": "opposes",
+        "weight_bp": 257,
+        "sentence": "A loan of INR 1,85,000 is 42% of your INR 4,32,000 annual income (12 of 25 points; the policy limit is 60%)."
+      }
+    ],
+    "counterfactual": {
+      "kind": "reach_threshold",
+      "sentence": "If repayment history were 20 on-time months (instead of 12), the score reaches 49 and the outcome becomes Referred to a loan officer."
+    },
+    "human_review": {
+      "required": true,
+      "status": "PENDING_OFFICER_SIGNOFF",
+      "role": "Loan officer",
+      "note": "No adverse or referred outcome becomes final without an officer sign-off; a 10% sample of approvals is also audited."
+    },
+    "confidence": {
+      "band": "medium",
+      "index_bp": 7400,
+      "note": "Decision-margin index from the nearest policy threshold (8 points)."
+    },
+    "appeal": {
+      "reference": "OBJ-0005",
+      "route": "Ask why or object at the institution grievance desk; acknowledgement immediately, first response within 2 business days."
+    },
+    "limits": "Synthetic demo. Uses only the five inputs shown; does not use name, gender, caste, religion, address or PIN code.",
+    "chain": {
+      "seq": 5,
+      "prev_hash": "13f5dad1dc9a050bcde8bbabf97931a2ad81506b0612165ac3c7aec3ec46e003"
+    },
+    "hash": "4e16ef0d9ebfd07f3a4e81f4e0d4cac2af9a36d3019e1bb61c6ef3102f4aa5ba"
+  }
+]

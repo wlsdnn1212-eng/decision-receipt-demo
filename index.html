@@ -1,0 +1,315 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Decision Receipt — Live Demo (NeuraViz AI Challenge 2026-27 · Stage 4)</title>
+<meta name="description" content="Decision Receipt: an interactive, zero-backend demo that issues tamper-evident, plain-language receipts for high-impact AI decisions and verifies them with SHA-256 in your browser.">
+<link rel="icon" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 64 64'%3E%3Crect width='64' height='64' rx='14' fill='%230E2238'/%3E%3Cpath d='M18 14h28v36l-5-4-4 4-5-4-5 4-4-4-5 4z' fill='%232BB3A3'/%3E%3Cpath d='M24 26h16M24 33h16M24 40h10' stroke='%230E2238' stroke-width='3' stroke-linecap='round'/%3E%3C/svg%3E">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700;800;900&family=JetBrains+Mono:wght@400;500;700&display=swap" rel="stylesheet">
+<link rel="stylesheet" href="styles.css">
+</head>
+<body>
+<a class="skip" href="#issue">Skip to the live demo</a>
+
+<header class="topbar">
+  <a class="brand" href="#top" aria-label="Decision Receipt — top of page">
+    <span class="brand-mark" aria-hidden="true">
+      <svg viewBox="0 0 24 24" width="22" height="22" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><path d="M6 3h12v18l-2-1.5L14 21l-2-1.5L10 21l-2-1.5L6 21z"/><path d="M9 8h6M9 12h6M9 16h3.5"/></svg>
+    </span>
+    <span class="brand-text">Decision&nbsp;Receipt</span>
+  </a>
+  <nav class="topnav" aria-label="Sections">
+    <a href="#issue">Issue</a>
+    <a href="#verify">Verify</a>
+    <a href="#adopt">Adopt</a>
+    <a href="#how">How it works</a>
+    <a class="topnav-gh" href="https://github.com/wlsdnn1212-eng/decision-receipt-demo" target="_blank" rel="noopener">GitHub ↗</a>
+  </nav>
+</header>
+
+<main id="top">
+  <!-- ============================== HERO ============================== -->
+  <section class="hero">
+    <div class="hero-grid">
+      <div class="hero-copy">
+        <p class="eyebrow"><span class="dot" aria-hidden="true"></span> Live interactive demo · NeuraViz AI Challenge 2026–27 · Stage 4</p>
+        <h1>Every high-impact AI decision deserves a <span class="hl">receipt.</span></h1>
+        <p class="hero-lead">Decision Receipt turns an automated decision into a one-page, plain-language record: what was decided, what drove it, whether a person reviewed it, how to object — and a SHA-256 hash anyone can verify.</p>
+        <p class="hero-note">Everything below runs in your browser. No server, no sign-up, no tracking. Every scenario is a <strong>Synthetic Demo Scenario</strong> — generated numbers, not a real institution, person or customer.</p>
+        <div class="hero-cta">
+          <a class="btn btn-primary btn-lg" href="#issue">Issue a receipt ↓</a>
+          <a class="btn btn-ghost btn-lg" href="#verify">Try to tamper with one →</a>
+        </div>
+        <dl class="hero-stats">
+          <div><dt>4</dt><dd>decision scenarios</dd></div>
+          <div><dt>SHA-256</dt><dd>hash-chained ledger</dd></div>
+          <div><dt>0 bytes</dt><dd>sent off your device</dd></div>
+          <div><dt>MIT</dt><dd>open reference code</dd></div>
+        </dl>
+      </div>
+      <div class="hero-visual" aria-hidden="true">
+        <div class="hero-receipt">
+          <div class="hr-band"><span>DECISION RECEIPT</span><span class="mono">DR-2026-…-7F3A9C21</span></div>
+          <div class="hr-body">
+            <p class="hr-kicker">SYNTHETIC DEMO SCENARIO · BANK CREDIT</p>
+            <p class="hr-decision">Not approved</p>
+            <p class="hr-sub">Under policy NBFC-LEND-ELIG v3.2 · score 52 / 100 (threshold 62)</p>
+            <div class="hr-factors">
+              <div class="hr-factor"><span class="n">1</span><span class="lbl">Repayment history is shorter than the 12-month policy floor</span><span class="pct">48%</span></div>
+              <div class="hr-bar"><i style="width:48%"></i></div>
+              <div class="hr-factor"><span class="n">2</span><span class="lbl">Loan of INR 150,000 is 45% of annual income</span><span class="pct">29%</span></div>
+              <div class="hr-bar"><i style="width:29%"></i></div>
+              <div class="hr-factor"><span class="n">3</span><span class="lbl">Credit utilisation at 72% is above the 50% guideline</span><span class="pct">23%</span></div>
+              <div class="hr-bar"><i style="width:23%"></i></div>
+            </div>
+            <div class="hr-cf"><strong>What would change this:</strong> if repayment history were 24 months, the score reaches 70 and the outcome becomes <em>Approved</em>.</div>
+            <div class="hr-foot"><span>Human review <strong>required</strong></span><span class="mono">hash 9c1e…4b7a</span></div>
+          </div>
+          <div class="hr-perf" aria-hidden="true"></div>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <!-- ============================== 01 ISSUE ============================== -->
+  <section class="section" id="issue">
+    <div class="section-wrap">
+      <div class="section-head">
+        <span class="section-num">01</span>
+        <div>
+          <h2>Issue a Decision Receipt</h2>
+          <p>Pick an institution type, move the inputs, and watch the receipt — plain-language reasons, thresholds, human-review status, counterfactual, appeal reference and hash — rebuild live in your browser.</p>
+        </div>
+      </div>
+
+      <div class="issue-grid">
+        <div class="panel controls" aria-label="Decision inputs">
+          <div class="scenario-tabs" role="tablist" aria-label="Institution type">
+            <button class="scenario-tab is-active" role="tab" aria-selected="true" data-scenario="bank_credit">
+              <span class="tab-k">A</span><span class="tab-t">Bank credit</span><span class="tab-s">NBFC microloan eligibility</span>
+            </button>
+            <button class="scenario-tab" role="tab" aria-selected="false" data-scenario="triage">
+              <span class="tab-k">B</span><span class="tab-t">Healthcare triage</span><span class="tab-s">OPD / emergency priority</span>
+            </button>
+            <button class="scenario-tab" role="tab" aria-selected="false" data-scenario="welfare">
+              <span class="tab-k">C</span><span class="tab-t">Municipal benefit</span><span class="tab-s">State pension screening</span>
+            </button>
+            <button class="scenario-tab" role="tab" aria-selected="false" data-scenario="hr">
+              <span class="tab-k">D</span><span class="tab-t">Small-business HR</span><span class="tab-s">Candidate shortlist</span>
+            </button>
+          </div>
+
+          <div class="synthetic-note" role="note">
+            <strong>Synthetic Demo Scenario.</strong> Inputs are yours to change; nothing is sent anywhere.
+          </div>
+
+          <div id="field-list" class="field-list"></div>
+
+          <div class="controls-foot">
+            <button id="btn-issue" class="btn btn-primary btn-lg">Issue new receipt</button>
+            <span class="fineprint">New timestamp, ID and chain link on every issue.</span>
+          </div>
+        </div>
+
+        <div class="receipt-col">
+          <div id="receipt" class="receipt" aria-live="polite"></div>
+          <div class="receipt-actions">
+            <button id="btn-to-verify" class="btn btn-primary">Verify in inspector →</button>
+            <button id="btn-copy" class="btn btn-outline">Copy JSON</button>
+            <button id="btn-download" class="btn btn-outline">Download JSON</button>
+            <span id="copy-msg" class="copy-msg" role="status"></span>
+          </div>
+          <details class="json-peek">
+            <summary>Receipt JSON (canonical source of the hash)</summary>
+            <pre id="receipt-json" class="codebox"></pre>
+          </details>
+          <div class="ledger">
+            <div class="ledger-head"><span>Session ledger — hash chain</span><span class="mono" id="ledger-count">0 receipts</span></div>
+            <div id="ledger-rows" class="ledger-rows"></div>
+            <p class="fineprint">Each receipt stores the hash of the one before it (<span class="mono">chain.prev_hash</span>). Altering an old receipt breaks every link after it.</p>
+          </div>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <!-- ============================== 02 VERIFY ============================== -->
+  <section class="section section-dark" id="verify">
+    <div class="section-wrap">
+      <div class="section-head section-head-light">
+        <span class="section-num">02</span>
+        <div>
+          <h2>Tamper Verification Inspector</h2>
+          <p>This is the whole trust trick, in front of you: the hash is recomputed from the receipt text on every keystroke. Edit <em>one character</em> and the verdict flips from <span class="ok-tag">VERIFIED</span> to <span class="bad-tag">TAMPERED</span>.</p>
+        </div>
+      </div>
+
+      <div class="verify-grid">
+        <div class="panel panel-dark verify-editor">
+          <div class="editor-head">
+            <label for="verify-json">Receipt JSON — editable</label>
+            <span class="fineprint">Try changing any digit, word or the outcome.</span>
+          </div>
+          <textarea id="verify-json" spellcheck="false" autocomplete="off" aria-describedby="verify-result"></textarea>
+          <div class="btn-row">
+            <button id="btn-verify" class="btn btn-primary">Verify now</button>
+            <button id="btn-tamper" class="btn btn-amber">Edit 1 character</button>
+            <button id="btn-restore" class="btn btn-outline-light">Restore original</button>
+            <button id="btn-paste-issued" class="btn btn-outline-light">Load the receipt I just issued</button>
+          </div>
+        </div>
+
+        <div class="panel panel-dark verdict" id="verify-result" aria-live="assertive"></div>
+      </div>
+
+      <div class="verify-explain">
+        <div class="ve-card"><span class="ve-k">1 · Canonicalise</span><p>Sort keys, drop whitespace, serialise once — the same bytes in JavaScript and Python.</p></div>
+        <div class="ve-card"><span class="ve-k">2 · Hash</span><p><span class="mono">SHA-256( UTF-8( canonical_json(receipt − hash) ) )</span>, computed with the browser's Web Crypto API.</p></div>
+        <div class="ve-card"><span class="ve-k">3 · Compare &amp; chain</span><p>Match against <span class="mono">receipt.hash</span>, then check <span class="mono">chain.prev_hash</span> against the ledger — one altered byte breaks both.</p></div>
+      </div>
+    </div>
+  </section>
+
+  <!-- ============================== 03 ADOPT ============================== -->
+  <section class="section" id="adopt">
+    <div class="section-wrap">
+      <div class="section-head">
+        <span class="section-num">03</span>
+        <div>
+          <h2>Small-Organization Adoption Mode</h2>
+          <p>Answer to the jury's second point: a clinic, cooperative, MFI branch or municipal ward should be able to adopt Decision Receipt in minutes at zero infrastructure cost — then grow into the managed tier only if it wants to.</p>
+        </div>
+      </div>
+
+      <div class="adopt-grid">
+        <div class="panel controls">
+          <div class="field">
+            <div class="field-top"><label for="adopt-decisions">Decisions per month</label><output id="adopt-decisions-out" class="field-val" for="adopt-decisions">4,000</output></div>
+            <input id="adopt-decisions" type="range" min="0" max="200000" step="1000" value="4000">
+            <div class="range-scale"><span>0</span><span>10k free tier</span><span>200k</span></div>
+          </div>
+          <div class="field">
+            <div class="field-top"><label for="adopt-org">Organization type</label></div>
+            <select id="adopt-org">
+              <option value="ngo">NGO / cooperative / SHG federation</option>
+              <option value="clinic">Clinic or small hospital</option>
+              <option value="mfi">NBFC / microfinance branch</option>
+              <option value="municipal">Municipal ward office</option>
+              <option value="sme">Small business (HR)</option>
+            </select>
+          </div>
+          <div class="field">
+            <div class="field-top"><label for="adopt-mode">Deployment</label></div>
+            <select id="adopt-mode">
+              <option value="selfhost">Self-hosted (open source, static page)</option>
+              <option value="managed">Managed cloud tier</option>
+            </select>
+          </div>
+          <div class="adopt-actions">
+            <button id="btn-adopt-reset" class="btn btn-outline">Reset</button>
+            <span class="fineprint">Illustrative pricing for the pilot; no payment is possible on this page.</span>
+          </div>
+        </div>
+
+        <div class="adopt-out">
+          <div class="adopt-summary" id="adopt-summary" aria-live="polite"></div>
+          <div class="adopt-onboard">
+            <h3>Onboard in 5 minutes — zero infrastructure</h3>
+            <ol class="steps">
+              <li><strong>Clone the open core</strong> — one repo, no dependencies beyond Python 3 for the verifier.
+                <pre class="codebox codebox-sm">git clone https://github.com/wlsdnn1212-eng/decision-receipt-demo.git
+cd decision-receipt-demo</pre></li>
+              <li><strong>Wrap your existing decision call</strong> — the adapter only needs outcome, score, thresholds and attributions. Nothing about your model changes.
+                <pre class="codebox codebox-sm">python reference/decision_receipt.py \
+  --scenario bank_credit --income 28000 --repayment 18 \
+  --utilisation 42 --employment salaried --loan 150000 \
+  --out my_receipt.json</pre></li>
+              <li><strong>Stamp &amp; verify anywhere</strong> — the static verifier page runs in any browser; the CLI checks the same hash offline.
+                <pre class="codebox codebox-sm">python reference/verify_receipt.py my_receipt.json
+# → VERIFIED ✓  (SHA-256 matches; chain link OK)</pre></li>
+              <li><strong>Show it to the person</strong> — print, SMS, kiosk or portal, in their language. Only receipt ID, hash and timestamp ever leave the counter.</li>
+            </ol>
+          </div>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <!-- ============================== 04 HOW ============================== -->
+  <section class="section section-paper" id="how">
+    <div class="section-wrap">
+      <div class="section-head">
+        <span class="section-num">04</span>
+        <div>
+          <h2>How it works</h2>
+          <p>Five layers, one receipt. The design is deliberately boring where trust requires it: deterministic templates and hashes first, an LLM only inside a grounded fact sheet.</p>
+        </div>
+      </div>
+
+      <div class="layer-grid">
+        <article class="layer"><span class="layer-n">L1</span><h3>Adapter</h3><p>REST/SDK connector takes decision, score, thresholds, attributions and model ID from the existing stack. No new model, no re-platforming.</p></article>
+        <article class="layer"><span class="layer-n">L2</span><h3>Policy &amp; rules</h3><p>A versioned rulebook maps attributions to reason codes and thresholds; proxy screening flags caste, religion, gender, age and PIN-code features for compliance — never for the person.</p></article>
+        <article class="layer"><span class="layer-n">L3</span><h3>Grounded language</h3><p>An LLM, restricted to a fact sheet of factor ID · direction · value · threshold, writes the plain-language line. Every sentence cites its factor ID; entailment check + deterministic template fallback.</p></article>
+        <article class="layer"><span class="layer-n">L4</span><h3>Delivery</h3><p>Hindi, Tamil, Telugu, Bengali, Marathi and English at grade 6–8, plus a local-language SMS / print / kiosk render — with back-translation checks and a reviewed glossary.</p></article>
+        <article class="layer"><span class="layer-n">L5</span><h3>Audit</h3><p>Receipt ID, SHA-256 hash, model version and timestamp in an append-only, zero-PII hash-chained log; objections open tracked cases with a reference.</p></article>
+      </div>
+
+      <div class="how-grid">
+        <div class="how-card">
+          <h3>Receipt schema — v1.0</h3>
+          <pre class="codebox codebox-sm">{
+  "schema": "decision-receipt/1.0",
+  "receipt_id": "DR-2026-12-25-7F3A9C21",
+  "issued_at": "2026-12-25T07:20:00Z",
+  "scenario": { "id": "bank_credit", "notice": "Synthetic Demo Scenario" },
+  "decision": { "outcome": "DECLINED", "policy_id": "NBFC-LEND-ELIG",
+                "policy_version": "3.2", "policy_hash": "…",
+                "score_bp": 5230, "threshold_bp": { "approve": 6200, "decline_below": 4800 } },
+  "factors": [ { "rank": 1, "id": "repayment_history",
+                 "direction": "opposes", "weight_bp": 3120,
+                 "sentence": "…", "threshold": "at least 12 months" } ],
+  "counterfactual": { "sentence": "…" },
+  "human_review": { "required": true, "status": "PENDING_OFFICER_SIGNOFF" },
+  "appeal": { "reference": "OBJ-4F2A", "route": "…" },
+  "chain": { "seq": 3, "prev_hash": "…" },
+  "hash": "SHA-256 of canonical JSON without this field"
+}</pre>
+        </div>
+        <div class="how-card">
+          <h3>What makes it verifiable</h3>
+          <ul class="ticks">
+            <li><strong>One canonical byte stream.</strong> Keys sorted, no whitespace, integers only — JavaScript and Python produce identical bytes, so the hash matches across implementations.</li>
+            <li><strong>Hash excludes itself.</strong> <span class="mono">hash = SHA-256(UTF-8(canonical(receipt \ {hash})))</span>; the same rule in the browser and in <span class="mono">reference/verify_receipt.py</span>.</li>
+            <li><strong>Chain, not just a stamp.</strong> <span class="mono">chain.prev_hash</span> points at the previous receipt's hash. Editing an old receipt invalidates every receipt after it.</li>
+            <li><strong>Zero-PII by construction.</strong> The receipt has no name, phone or account number — only the inputs the person already knows, factor sentences, and hashes.</li>
+            <li><strong>Model-agnostic.</strong> Works over any scorecard, tree ensemble or LLM-assisted decision as long as attributions can be exported.</li>
+          </ul>
+        </div>
+      </div>
+
+      <div class="docs-strip">
+        <a class="doc-link" href="docs/Decision_Receipt_Stage4_Final_Report.pdf" target="_blank" rel="noopener"><span>📄</span><div><strong>Stage 4 Final Report</strong><small>Architecture, measured benchmarks, pilot blueprint</small></div></a>
+        <a class="doc-link" href="docs/Decision_Receipt_Stage4_Pitch_Deck.pdf" target="_blank" rel="noopener"><span>🗂</span><div><strong>Pitch Deck</strong><small>12 slides · the story in 3 minutes</small></div></a>
+        <a class="doc-link" href="docs/Decision_Receipt_Verification_Spec.pdf" target="_blank" rel="noopener"><span>🔐</span><div><strong>Verification Spec</strong><small>Schema, canonicalisation, test vectors</small></div></a>
+        <a class="doc-link" href="https://github.com/wlsdnn1212-eng/decision-receipt-demo" target="_blank" rel="noopener"><span>⌥</span><div><strong>Source on GitHub</strong><small>MIT · reference implementation &amp; benchmark</small></div></a>
+      </div>
+    </div>
+  </section>
+</main>
+
+<footer class="footer">
+  <div class="footer-wrap">
+    <div>
+      <p class="footer-brand">Decision Receipt</p>
+      <p class="fineprint">Submitted to the NeuraViz AI Challenge 2026–27, Stage 4 · Jinwoo Ok · wlsdnn1212@gmail.com</p>
+    </div>
+    <p class="fineprint footer-note">All scenarios on this page are synthetic and for demonstration only. Decision Receipt is a proposal-stage design; no real bank, hospital, government body or employer is claimed as a partner, and no real personal data is processed.</p>
+  </div>
+</footer>
+
+<script src="app.js"></script>
+</body>
+</html>

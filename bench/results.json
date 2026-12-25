@@ -1,0 +1,93 @@
+{
+  "measured_at_utc": "2026-12-25T07:22:04Z",
+  "environment": {
+    "platform": "Linux-6.12.123-guest-1.2-x86_64-with-glibc2.41",
+    "machine": "x86_64",
+    "processor": "AMD EPYC 9R45 96-Core Processor",
+    "cpu_count": 4,
+    "python": "3.12.16",
+    "python_implementation": "CPython",
+    "hashlib_sha256_backend": "_hashlib",
+    "openssl": "OpenSSL 3.5.10 1 Dec 2026"
+  },
+  "workload": {
+    "n": 20000,
+    "scenarios": [
+      "bank_credit",
+      "triage",
+      "welfare",
+      "hr"
+    ],
+    "seed": 20261225,
+    "description": "Synthetic random inputs; receipt build includes counterfactual search + canonical JSON + SHA-256."
+  },
+  "issue_latency": {
+    "n": 20000,
+    "mean_ms": 0.0822,
+    "p50_ms": 0.0697,
+    "p95_ms": 0.1507,
+    "p99_ms": 0.201,
+    "max_ms": 27.5279,
+    "throughput_per_s": 12162.0
+  },
+  "verify_latency": {
+    "n": 20000,
+    "mean_ms": 0.0197,
+    "p50_ms": 0.0195,
+    "p95_ms": 0.0219,
+    "p99_ms": 0.023,
+    "max_ms": 0.0697,
+    "all_valid_match": true,
+    "throughput_per_s": 50875.1
+  },
+  "tamper_detection": {
+    "trials": 2000,
+    "single_char_detected": 2000,
+    "single_char_detection_rate": 1.0,
+    "single_char_invalid_json": 1,
+    "semantic_trials": 2000,
+    "semantic_detected": 2000,
+    "semantic_detection_rate": 1.0
+  },
+  "hash_chain": {
+    "n": 20000,
+    "build_total_s": 1.321,
+    "build_per_receipt_ms": 0.066,
+    "verify_total_s": 0.396,
+    "verify_per_receipt_ms": 0.0198,
+    "verify_throughput_per_s": 50546.8,
+    "chain_valid": true,
+    "tamper_mid_index": 10000,
+    "first_bad_index": 10000,
+    "own_hash_failures_after_one_tamper": 1,
+    "link_failures_after_one_tamper": 1,
+    "failing_receipts_after_one_tamper": 2
+  },
+  "receipt_size_bytes": {
+    "canonical_json": {
+      "n": 200,
+      "min_bytes": 2685,
+      "p50_bytes": 2827,
+      "mean_bytes": 2795.0,
+      "p95_bytes": 2838,
+      "max_bytes": 2841
+    },
+    "pretty_json": {
+      "n": 200,
+      "min_bytes": 3316,
+      "p50_bytes": 3458,
+      "mean_bytes": 3426.0,
+      "p95_bytes": 3469,
+      "max_bytes": 3472
+    },
+    "gzip_canonical": {
+      "n": 200,
+      "min_bytes": 1336,
+      "p50_bytes": 1370,
+      "mean_bytes": 1364.7,
+      "p95_bytes": 1386,
+      "max_bytes": 1393
+    }
+  },
+  "peak_rss_mb": 484.1
+}

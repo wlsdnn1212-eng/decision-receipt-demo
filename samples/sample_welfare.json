@@ -1,0 +1,95 @@
+{
+  "schema": "decision-receipt/1.0",
+  "receipt_id": "DR-2026-12-25-S0030000",
+  "issued_at": "2026-12-25T07:20:00Z",
+  "scenario": {
+    "id": "welfare",
+    "name": "Municipal benefit - state old-age pension screening",
+    "notice": "Synthetic Demo Scenario"
+  },
+  "decision": {
+    "outcome": "NOT_ELIGIBLE",
+    "label": "Not eligible",
+    "plain": "Does not meet the published rules of WELFARE-PENSION v1.4 on: income, bank account. The exact rule and threshold are shown below with a route to object.",
+    "policy_id": "WELFARE-PENSION",
+    "policy_version": "1.4",
+    "policy_hash": "2fe797deb2523312c9e950815258258354f631585ffde46f2b6b3952ad32fbaa",
+    "rules_met": 2,
+    "rules_total": 4
+  },
+  "model": {
+    "id": "dr-rules-v1.0/welfare",
+    "type": "deterministic rule check (synthetic demo)"
+  },
+  "factors": [
+    {
+      "rank": 1,
+      "id": "income_rule",
+      "label": "Income rule",
+      "value": "INR 2,00,000 per year",
+      "threshold": "INR 60,000 or less",
+      "direction": "opposes",
+      "weight_bp": 2500,
+      "sentence": "Annual household income of INR 2,00,000 exceeds the INR 60,000 limit.",
+      "status": "not_met"
+    },
+    {
+      "rank": 2,
+      "id": "bank_rule",
+      "label": "Bank account rule",
+      "value": "Aadhaar-linked account not active",
+      "threshold": "active Aadhaar-linked bank account",
+      "direction": "opposes",
+      "weight_bp": 2500,
+      "sentence": "No active Aadhaar-linked bank account yet - the verification desk can help link it.",
+      "status": "not_met"
+    },
+    {
+      "rank": 3,
+      "id": "age_rule",
+      "label": "Age rule",
+      "value": "61 years old",
+      "threshold": "60 years or older",
+      "direction": "supports",
+      "weight_bp": 2500,
+      "sentence": "Age 61 meets the 60-or-older rule.",
+      "status": "met"
+    },
+    {
+      "rank": 4,
+      "id": "land_rule",
+      "label": "Land rule",
+      "value": "0.0 acres",
+      "threshold": "2.0 acres or less",
+      "direction": "supports",
+      "weight_bp": 2500,
+      "sentence": "Land holding of 0.0 acres is within the 2.0-acre limit.",
+      "status": "met"
+    }
+  ],
+  "counterfactual": {
+    "kind": "rule_fix",
+    "sentence": "If annual household income were INR 60,000 or less (currently INR 2,00,000), the income rule would be met."
+  },
+  "human_review": {
+    "required": true,
+    "status": "PENDING_VERIFICATION_OFFICER",
+    "role": "Block verification officer",
+    "note": "A verification officer confirms documents and the bank link before the first payment."
+  },
+  "confidence": {
+    "band": "high",
+    "index_bp": 9500,
+    "note": "Deterministic rule check - every input is a published rule and no statistical model is involved."
+  },
+  "appeal": {
+    "reference": "OBJ-0000",
+    "route": "Ask why or object at the institution grievance desk; acknowledgement immediately, first response within 2 business days."
+  },
+  "limits": "Synthetic demo of a published rule-based scheme. No real beneficiary data is processed.",
+  "chain": {
+    "seq": 1,
+    "prev_hash": "GENESIS"
+  },
+  "hash": "5322bde47e301a009207c132328a8aee1160a7ce73e22e4e748bda9d389349f2"
+}

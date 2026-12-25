@@ -1,0 +1,104 @@
+{
+  "schema": "decision-receipt/1.0",
+  "receipt_id": "DR-2026-12-25-S0020000",
+  "issued_at": "2026-12-25T07:20:00Z",
+  "scenario": {
+    "id": "triage",
+    "name": "Healthcare triage - OPD / emergency priority",
+    "notice": "Synthetic Demo Scenario"
+  },
+  "decision": {
+    "outcome": "PRIORITY_1",
+    "label": "Priority 1 - see a clinician now",
+    "plain": "Priority 1 (urgent) under triage policy TRIAGE-OPD v2.1 - acuity 100/100 is at or above the 55-point urgent line. A clinician confirms this priority now.",
+    "policy_id": "TRIAGE-OPD",
+    "policy_version": "2.1",
+    "policy_hash": "658b2d74a1de082da35a878f35cbdd0f66af4b399caf69576103321dff8803f2",
+    "score_bp": 10000,
+    "thresholds_bp": {
+      "priority_1": 5500,
+      "priority_2": 3000
+    }
+  },
+  "model": {
+    "id": "dr-scorecard-v1.0/triage",
+    "type": "transparent acuity scorecard (synthetic demo)"
+  },
+  "factors": [
+    {
+      "rank": 1,
+      "id": "oxygen_saturation",
+      "label": "Oxygen saturation",
+      "value": "90% SpO2",
+      "threshold": "95% or above",
+      "direction": "supports",
+      "weight_bp": 3951,
+      "sentence": "Oxygen saturation is 90% (10 points below 100%), adding 40 acuity points."
+    },
+    {
+      "rank": 2,
+      "id": "respiratory_rate",
+      "label": "Breathing rate",
+      "value": "30 breaths/min",
+      "threshold": "12-20 per minute",
+      "direction": "supports",
+      "weight_bp": 3457,
+      "sentence": "Breathing rate is 30 per minute, adding 36 acuity points above the 12/min baseline."
+    },
+    {
+      "rank": 3,
+      "id": "symptom_severity",
+      "label": "Symptom severity",
+      "value": "10/10",
+      "threshold": "1 = mild, 10 = severe",
+      "direction": "supports",
+      "weight_bp": 2222,
+      "sentence": "Reported symptom severity is 10/10, adding 27 acuity points."
+    },
+    {
+      "rank": 4,
+      "id": "age_risk",
+      "label": "Age risk",
+      "value": "62 years",
+      "threshold": "weighting starts at 60",
+      "direction": "supports",
+      "weight_bp": 370,
+      "sentence": "Age 62 adds 3 age-risk points."
+    },
+    {
+      "rank": 5,
+      "id": "blood_pressure",
+      "label": "Blood pressure",
+      "value": "90 mmHg systolic",
+      "threshold": "90-160 mmHg",
+      "direction": "neutral",
+      "weight_bp": 0,
+      "sentence": "Systolic blood pressure is 90 mmHg - within the 90-160 normal range (0 points)."
+    }
+  ],
+  "counterfactual": {
+    "kind": "stable",
+    "sentence": "Acuity is 45 points above the 55-point urgent line. No single-input change in the tested range would lower the priority band."
+  },
+  "human_review": {
+    "required": true,
+    "status": "PENDING_CLINICIAN_CONFIRMATION",
+    "role": "Triage nurse or doctor",
+    "note": "The model only orders the queue. A clinician confirms every priority before a patient is routed."
+  },
+  "confidence": {
+    "band": "high",
+    "index_bp": 9800,
+    "note": "Decision-margin index from the nearest policy threshold (45 points)."
+  },
+  "appeal": {
+    "reference": "OBJ-0000",
+    "route": "Ask why or object at the institution grievance desk; acknowledgement immediately, first response within 2 business days."
+  },
+  "limits": "Synthetic demo, not medical advice. A clinician confirms every priority before a patient is routed.",
+  "chain": {
+    "seq": 1,
+    "prev_hash": "GENESIS"
+  },
+  "hash": "7bfb5f40db000e43a5101fab529d10283178807c99c9ed1b18e0f20aaafa60c3"
+}

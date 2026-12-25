@@ -1,0 +1,94 @@
+{
+  "schema": "decision-receipt/1.0",
+  "receipt_id": "DR-2026-12-25-S0010000",
+  "issued_at": "2026-12-25T07:20:00Z",
+  "scenario": {
+    "id": "bank_credit",
+    "name": "Bank credit - microloan eligibility",
+    "notice": "Synthetic Demo Scenario"
+  },
+  "decision": {
+    "outcome": "REFERRED",
+    "label": "Referred to a loan officer",
+    "plain": "Referred to a loan officer under policy NBFC-LEND-ELIG v3.2 - score 51/100 sits between the 48-point decline line and the 62-point approval line. No final decision is issued until an officer reviews it.",
+    "policy_id": "NBFC-LEND-ELIG",
+    "policy_version": "3.2",
+    "policy_hash": "af6d272870b5d033e7661f770e7cf454c161a4ec4a8ccf6dcad705648fd6cb08",
+    "score_bp": 5100,
+    "thresholds_bp": {
+      "approve": 6200,
+      "decline_below": 4800
+    }
+  },
+  "model": {
+    "id": "dr-scorecard-v1.0/bank_credit",
+    "type": "transparent additive scorecard (synthetic demo)"
+  },
+  "factors": [
+    {
+      "rank": 1,
+      "id": "repayment_history",
+      "label": "Repayment history",
+      "value": "5 on-time months",
+      "threshold": "at least 12 on-time months",
+      "direction": "opposes",
+      "weight_bp": 4754,
+      "sentence": "Repayment history of 5 on-time months earns 5 of 39 points - below the 12-month policy floor."
+    },
+    {
+      "rank": 2,
+      "id": "affordability",
+      "label": "Income vs loan amount",
+      "value": "INR 2,05,000 loan at 31% of INR 6,60,000 annual income",
+      "threshold": "60% of annual income or less",
+      "direction": "supports",
+      "weight_bp": 2459,
+      "sentence": "A loan of INR 2,05,000 is 31% of your INR 6,60,000 annual income (20 of 25 points; the policy limit is 60%)."
+    },
+    {
+      "rank": 3,
+      "id": "employment_stability",
+      "label": "Employment stability",
+      "value": "Salaried",
+      "threshold": "Salaried or established self-employment",
+      "direction": "supports",
+      "weight_bp": 1639,
+      "sentence": "Employment type adds 10 of 10 stability points (salaried 10, self-employed 7, gig 4)."
+    },
+    {
+      "rank": 4,
+      "id": "credit_utilisation",
+      "label": "Credit utilisation",
+      "value": "33% of limit used",
+      "threshold": "50% or less",
+      "direction": "supports",
+      "weight_bp": 1148,
+      "sentence": "Credit utilisation of 33% earns 16 of 25 points (within the 50% guideline)."
+    }
+  ],
+  "counterfactual": {
+    "kind": "reach_threshold",
+    "sentence": "If repayment history were 15 on-time months (instead of 5), the score reaches 62 and the outcome becomes Approved, pending officer sign-off."
+  },
+  "human_review": {
+    "required": true,
+    "status": "PENDING_OFFICER_SIGNOFF",
+    "role": "Loan officer",
+    "note": "No adverse or referred outcome becomes final without an officer sign-off; a 10% sample of approvals is also audited."
+  },
+  "confidence": {
+    "band": "medium",
+    "index_bp": 5900,
+    "note": "Decision-margin index from the nearest policy threshold (3 points)."
+  },
+  "appeal": {
+    "reference": "OBJ-0000",
+    "route": "Ask why or object at the institution grievance desk; acknowledgement immediately, first response within 2 business days."
+  },
+  "limits": "Synthetic demo. Uses only the five inputs shown; does not use name, gender, caste, religion, address or PIN code.",
+  "chain": {
+    "seq": 1,
+    "prev_hash": "GENESIS"
+  },
+  "hash": "7caf73aec8a40879cc2df2ea277841ae1ee725997fdff7f9f399302bb9ebd90f"
+}
